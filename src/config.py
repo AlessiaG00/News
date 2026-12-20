@@ -107,6 +107,25 @@ DEEPSEEK_NEWS_LINK_PATTERN = r"^https://api-docs\.deepseek\.com/news/news\d+/?$"
 DEEPSEEK_DATE_SUFFIX_PATTERN = r"\s+(\d{4})/(\d{2})/(\d{2})\s*$"
 
 
+### --- Deep Learning AI ------
+
+DEEPLEARNING_AI_URL = "https://www.deeplearning.ai/the-batch"
+DEEPLEARNING_AI_DATA_POINTS_URL = "https://www.deeplearning.ai/the-batch/tag/data-points"
+DEEPLEARNING_AI_RESEARCH_URL = "https://www.deeplearning.ai/the-batch/tag/research"
+
+DEEPLEARNING_AI_ARTICLE_PATTERN = (
+    r"^https://www\.deeplearning\.ai/the-batch/"
+    r"(?!about/?$|search/?$|past-issues/?$)[^/?#]+/?$"
+)
+
+# Data con mese abbreviato o per esteso: "Dec 18, 2026", "December 16, 2026"
+DEEPLEARNING_AI_DATE_PATTERN = (
+    r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+    r"Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|"
+    r"Dec(?:ember)?)\.?\s+(\d{1,2}),\s+(\d{4})\b"
+)
+
+
 ### EMAIL 
 EMAIL_SOMMARIO_MAX_CARATTERI = 200
 

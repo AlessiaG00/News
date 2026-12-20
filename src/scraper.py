@@ -1,5 +1,5 @@
 import logging
-from src.scrapers import bbc, corriere, guardian, NYT, il_post, openai, repubblica, sole24ore, anthropic, google_deepmind, google_research, deepseek
+from src.scrapers import bbc, corriere, guardian, NYT, il_post, openai, repubblica, sole24ore, anthropic, google_deepmind, google_research, deepseek, deeplearning_ai
 
 logger = logging.getLogger(__name__)
 
@@ -16,6 +16,9 @@ SCRAPERS = {
     "Google Research": google_research.get_research_latest,
     "Google DeepMind": google_deepmind.get_deepmind_latest,
     "DeepSeek": deepseek.get_deepseek_latest,
+    "DeepLearning.AI": deeplearning_ai.get_deeplearning_ai_latest,
+    "DeepLearning.AI Data Points": deeplearning_ai.get_deeplearning_ai_data_points_latest,
+    "DeepLearning.AI ML Research": deeplearning_ai.get_deeplearning_ai_research_latest,
 }
 
 
