@@ -16,7 +16,7 @@ SCRAPERS = {
     "Google Research": google_research.get_research_latest,
     "Google DeepMind": google_deepmind.get_deepmind_latest,
     "DeepSeek": deepseek.get_deepseek_latest,
-    "DeepLearning.AI": deeplearning_ai.get_deeplearning_ai_latest,
+    "DeepLearning.AI The Batch": deeplearning_ai.get_deeplearning_ai_latest,
     "DeepLearning.AI Data Points": deeplearning_ai.get_deeplearning_ai_data_points_latest,
     "DeepLearning.AI ML Research": deeplearning_ai.get_deeplearning_ai_research_latest,
 }
