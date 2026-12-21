@@ -6,6 +6,7 @@ from datetime import date
 from html import escape
 from datetime import date
 from html import escape
+from email.utils import formataddr
 
 from logger import get_logger
 from src.config import (
@@ -205,7 +206,7 @@ def send_email(html_content: str, subject: str | None = None) -> None:
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
-    msg["From"] = sender
+    msg["From"] = formataddr(("Daily tech news", EMAIL_SENDER))
     msg["To"] = ", ".join(recipients) 
     msg.attach(MIMEText(html_content, "html"))
 
