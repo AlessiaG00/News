@@ -206,7 +206,7 @@ def send_email(html_content: str, subject: str | None = None) -> None:
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
-    msg["From"] = formataddr(("Daily tech news", EMAIL_SENDER))
+    msg["From"] = formataddr(("Daily tech news", os.environ["EMAIL_SENDER"]))
     msg["To"] = ", ".join(recipients) 
     msg.attach(MIMEText(html_content, "html"))
 
