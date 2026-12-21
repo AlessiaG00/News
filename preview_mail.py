@@ -1,13 +1,3 @@
-"""
-Genera l'HTML dell'email SENZA inviarla, usando gli articoli veri
-raccolti dagli scraper. Utile per controllare contenuto e layout prima
-di far partire il workflow.
-
-Da mettere nella root della repo, accanto a main.py.
-Esecuzione:  python preview_email.py
-Poi apri preview.html nel browser.
-"""
-
 from mail import build_email_html
 from src.scraper import get_all_articles
 

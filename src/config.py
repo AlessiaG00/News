@@ -126,6 +126,19 @@ DEEPLEARNING_AI_DATE_PATTERN = (
 )
 
 
+# --- claude.dev (blog tecnico degli sviluppatori Anthropic) ----
+
+CLAUDE_DEV_URL = "https://claude.dev/"
+
+CLAUDE_DEV_ARTICLE_PATTERN = r"^https://claude\.dev/blog/[^/?#]+/?$"
+
+CLAUDE_DEV_DATE_PATTERN = (
+    r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),\s+(20\d{2})"
+)
+
+CLAUDE_DEV_TITLE_SUFFIX = " / claude.dev Blog"
+CLAUDING_RSS_URL = "https://clauding.de/en/rss.xml"
+
 ### EMAIL 
 EMAIL_SOMMARIO_MAX_CARATTERI = 200
 
