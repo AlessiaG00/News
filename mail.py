@@ -4,9 +4,16 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from datetime import date
 from html import escape
+from datetime import date
+from html import escape
 
 from logger import get_logger
-from src.config import EMAIL_SEZIONE_RESTANTI, EMAIL_SEZIONI, EMAIL_SOMMARIO_MAX_CARATTERI
+from src.config import (
+    EMAIL_SEZIONE_RESTANTI,
+    EMAIL_SEZIONI,
+    EMAIL_SOMMARIO_MAX_CARATTERI,
+)
+
 
 logger = get_logger(__name__)
 
@@ -20,9 +27,9 @@ def _render_item(item: dict, colore: str) -> str:
     fonte = escape(str(item.get("fonte") or "Sconosciuta"))
     titolo = escape(str(item.get("titolo") or "(senza titolo)"))
     link = str(item.get("link") or "").strip()
-    sommario = item.get("sommario") or item.get("summary")
+    sommario = item.get("sommario")
     if sommario and len(str(sommario)) > EMAIL_SOMMARIO_MAX_CARATTERI:
-      sommario = None
+        sommario = None    # troppo lungo (> ~2 righe): meglio ometterlo che troncarlo a metà frase
     autore = item.get("autore")
     pubblicato = item.get("pubblicato")
 
@@ -68,7 +75,8 @@ def _raggruppa_per_sezione(news_items: list[dict]) -> list[tuple[str, str, list[
     """
     Assegna ogni articolo a una sezione in base al nome della fonte
     (senza distinguere maiuscole/minuscole). Le fonti non elencate in
-    EMAIL_SEZIONI finiscono nella sezione EMAIL_SEZIONE_RESTANTI.
+    EMAIL_SEZIONI finiscono nella sezione EMAIL_SEZIONE_RESTANTI, inserita
+    nel punto indicato da EMAIL_SEZIONE_RESTANTI["posizione"] (default: in fondo).
     Restituisce [(titolo, colore, [articoli]), ...] già ordinato.
     """
     posizione = {}  # nome fonte (minuscolo) -> (indice sezione, posizione)
@@ -92,9 +100,12 @@ def _raggruppa_per_sezione(news_items: list[dict]) -> list[tuple[str, str, list[
         voci.sort(key=lambda v: v[0])   # ordine della lista in config
         risultato.append((sezione["titolo"], sezione["colore"], [v[1] for v in voci]))
 
-    risultato.append(
-        (EMAIL_SEZIONE_RESTANTI["titolo"], EMAIL_SEZIONE_RESTANTI["colore"], restanti)
+    sezione_restanti = (
+        EMAIL_SEZIONE_RESTANTI["titolo"], EMAIL_SEZIONE_RESTANTI["colore"], restanti
     )
+    # "posizione" (opzionale) decide dove inserirla tra le altre; senza, in fondo
+    posizione = EMAIL_SEZIONE_RESTANTI.get("posizione", len(risultato))
+    risultato.insert(posizione, sezione_restanti)
     return risultato
 
 
@@ -179,6 +190,7 @@ def build_email_html(news_items: list[dict]) -> str:
   </body>
 </html>
 """
+
 
 def send_email(html_content: str, subject: str | None = None) -> None:
     smtp_server = os.environ["SMTP_SERVER"]          

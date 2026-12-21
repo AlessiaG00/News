@@ -153,10 +153,23 @@ EMAIL_SEZIONI = [
         "colore": "#b45309",
         "fonti": ["BBC News", "The Guardian", "NYT"],
     },
+    {
+        "titolo": "🤖 AI",
+        "colore": "#6d28d9",
+        "fonti": [
+            "OpenAI",
+            "Anthropic",
+            "claude.dev",
+            "Google Research",
+            "Google DeepMind",
+            "DeepSeek",
+            
+        ],
+    },
 ]
- 
-# Tutte le fonti non elencate sopra finiscono qui (i blog AI)
+
 EMAIL_SEZIONE_RESTANTI = {
-    "titolo": "🤖 AI",
-    "colore": "#6d28d9",
+    "titolo": "📝 Blog AI",
+    "colore": "#15803d",
 }
+
